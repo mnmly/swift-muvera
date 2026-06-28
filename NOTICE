@@ -1,0 +1,25 @@
+swift-muvera
+Copyright 2026 Hiroaki Yamane
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product is a Swift port of the Fixed Dimensional Encoding (FDE) algorithm
+from MUVERA:
+
+    MUVERA: Multi-Vector Retrieval via Fixed Dimensional Encodings
+    Laxman Dhulipala, Majid Hadian, Rajesh Jayaram, Jason Lee, Vahab Mirrokni
+    https://arxiv.org/abs/2405.19504
+
+The implementation is derived from, and follows the conventions of, two
+Apache-2.0 reference implementations:
+
+  * Google graph-mining (sketching/point_cloud/fixed_dimensional_encoding.{cc,h,proto})
+    Copyright Google LLC, licensed under the Apache License, Version 2.0.
+    https://github.com/google/graph-mining
+
+  * Qdrant fastembed (fastembed/postprocess/muvera.py) — used to cross-check the
+    plain-binary partition labels and dense-Rademacher projection conventions.
+    Copyright Qdrant, licensed under the Apache License, Version 2.0.
+    https://github.com/qdrant/fastembed
+
+The optional MLXMuvera target depends on MLX (ml-explore/mlx-swift, MIT License).
