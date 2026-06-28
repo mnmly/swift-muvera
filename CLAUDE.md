@@ -40,5 +40,7 @@ The swift-docc-plugin dependency is **gated** behind `MUVERA_BUILD_DOC` /
 TOOLCHAINS=com.apple.dt.toolchain.XcodeDefault EMIT_LLMS_TXT=1 Scripts/build_docs.sh
 ```
 
-`MLXMuvera` is documented in-source but **not rendered** into the site — the
-swift-docc-plugin builds via SwiftPM, which can't compile MLX's Metal shaders.
+Both targets are rendered on CI (macos-15, stable Xcode). Building `MLXMuvera`
+docs *locally* may fail on an Xcode **beta** toolchain (a Metal-compiler bug
+compiling MLX under SwiftPM); the core `Muvera` docs always build, so the local
+default is `TARGETS=Muvera`.

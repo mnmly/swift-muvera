@@ -3,9 +3,9 @@
 # One-time setup (Pages must be enabled before the first deploy):
 #   gh api -X POST repos/mnmly/swift-muvera/pages -f build_type=workflow
 #
-# Only the pure-Swift `Muvera` target is rendered: MLXMuvera depends on MLX,
-# whose Metal shaders the swift-docc-plugin (SwiftPM) cannot compile. MLXMuvera
-# is still documented in-source.
+# Renders both targets. MLXMuvera depends on MLX; the swift-docc-plugin builds
+# its Metal shaders fine on this stable runner (only Xcode betas have hit a
+# Metal-compiler bug here), so no xcodebuild-docbuild step is needed.
 
 name: Build and deploy DocC
 
@@ -27,7 +27,7 @@ jobs:
   build:
     runs-on: macos-15
     env:
-      TARGETS: Muvera
+      TARGETS: Muvera MLXMuvera
       HOSTING_BASE_PATH: swift-muvera
       REPO_URL: https://github.com/mnmly/swift-muvera
       EMIT_LLMS_TXT: "1"

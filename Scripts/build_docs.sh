@@ -9,11 +9,11 @@
 #   Scripts/build_docs.sh -f             # bypass gh-pages branch guard
 #
 # Notes for this package:
-#   - Only the pure-Swift core (Muvera) is rendered by default. MLXMuvera
-#     depends on MLX, and the swift-docc-plugin builds via SwiftPM, which cannot
-#     compile MLX's Metal shaders (MLX requires xcodebuild). MLXMuvera is still
-#     documented in-source (/// comments + its .docc landing page); to render it
-#     you'd need the `xcodebuild docbuild` pipeline instead of this script.
+#   - Default TARGETS is just the pure-Swift core (Muvera) so a bare local run is
+#     fast and toolchain-robust. CI sets TARGETS="Muvera MLXMuvera" to also render
+#     the MLX target — the swift-docc-plugin compiles MLX's Metal fine on stable
+#     Xcode. (Xcode *betas* have hit a Metal-compiler bug building MLX under
+#     SwiftPM, so building MLXMuvera docs locally may fail on a beta toolchain.)
 #   - To emit docs/llms.txt you need a docc with the experimental Markdown
 #     flags. Xcode 16+/26's docc has them; pass EMIT_LLMS_TXT=1. If your default
 #     `swift` is a mismatched toolchain, build with the Xcode toolchain, e.g.:
